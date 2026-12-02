@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Storyboard, screen your animatic, and build camera-ready video prompts in one offline-first director’s workspace.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/shared.js" defer></script>
+  <script src="assets/site.js" defer></script>
+  <title>ShotDeck Studio — A darkroom for AI directors</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-wrap site-nav">
+      <a href="./index.html" class="brand" data-local-link><span class="brand-icon" data-icon="logo"></span><span>ShotDeck <b>Studio</b></span></a>
+      <nav class="site-links" aria-label="Main navigation">
+        <a href="#workflow" data-zh="工作流程">Workflow</a>
+        <a href="#pricing" data-zh="价格">Pricing</a>
+        <a href="#custom" data-zh="定制服务">Custom work</a>
+      </nav>
+      <div class="site-actions">
+        <button class="language-button" type="button" data-language>简体中文</button>
+        <a class="button header-cta" href="./app.html?mode=web" data-local-link><span data-zh="打开工作台">Open Studio</span><span data-icon="upRight"></span></a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero site-wrap" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <img src="assets/frames/ember-01.svg" alt="" width="1200" height="502">
+        <div class="viewfinder">
+          <i></i><i></i><i></i><i></i>
+          <span class="finder-top"><b></b> S01 / EMBER PROTOCOL</span>
+          <span class="finder-cross">+</span>
+          <span class="finder-bottom">24 MM <em></em> 2.39:1 <em></em> TC 00:00:04:12</span>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <p class="small-label"><span class="record-dot"></span><span data-zh="AI 导演工作台">A WORKSPACE FOR AI DIRECTORS</span></p>
+        <h1 id="hero-title"><span data-zh="先导好每一镜">Direct the shot.</span><br><span data-zh="再开始生成">Then generate it.</span></h1>
+        <p class="hero-description" data-zh="从分镜、动态故事板到多模型镜头提示词，在同一个暗房工作台里把整段戏想清楚，再开始生成。">Storyboard the sequence, screen the cut, and write camera-ready prompts before you spend a generation.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="./app.html?mode=web" data-local-link><span data-icon="play"></span><span data-zh="免费打开工作台（最多 6 镜）">Launch Free Web Studio (Up to 6 Shots)</span></a>
+          <a class="button hero-pro" href="#pricing"><span data-zh="购买终身 Pro（$19 / ¥99）">Get Lifetime Pro ($19 / ¥99)</span><span data-icon="arrow"></span></a>
+        </div>
+        <p class="hero-note" data-zh="无需注册 · 工程保存在此设备">No signup. Your project stays on this device.</p>
+      </div>
+    </section>
+    <div class="site-wrap model-strip">
+      <span class="small-label" data-zh="镜头提示词适配">PROMPT TARGETS</span>
+      <div><span>Veo / Sora</span><span>Kling</span><span>Runway Gen-4</span><span>Seedance</span><span>Midjourney</span></div>
+    </div>
+    <section id="workflow" class="site-wrap site-section workflow">
+      <div class="section-head">
+        <h2 data-zh="从分镜到试映">From storyboard to screening.</h2>
+        <p data-zh="先对齐画面、节奏和镜头意图，再决定交给哪个模型。">Lock the frame, pace and camera intent before you choose a model.</p>
+      </div>
+      <div class="feature-tabs" aria-label="Workflow previews">
+        <button type="button" data-feature="storyboard" aria-pressed="true"><span data-icon="grid"></span><span data-zh="分镜工作台">Storyboard</span></button>
+        <button type="button" data-feature="animatic" aria-pressed="false"><span data-icon="play"></span><span data-zh="动态故事板">Animatic Player</span></button>
+        <button type="button" data-feature="prompt" aria-pressed="false"><span data-icon="prompt"></span><span data-zh="提示词编译器">Prompt Compiler</span></button>
+      </div>
+      <div class="feature-body">
+        <img id="feature-image" src="assets/previews/storyboard.webp" alt="ShotDeck storyboard preview" width="1152" height="720">
+        <div class="feature-copy">
+          <span id="feature-icon" data-icon="grid"></span>
+          <h3 id="feature-title">Get the whole scene on the board.</h3>
+          <p id="feature-description">Build frames, record lenses and dialogue, and move shots until the scene cuts. Switch between contact-sheet and production-list views.</p>
+          <a class="text-link" id="feature-link" href="./app.html?mode=web" data-local-link><span data-zh="在工作台中试用">Try it in Studio</span><span data-icon="arrow"></span></a>
+        </div>
+      </div>
+    </section>
+    <section id="pricing" class="site-wrap site-section">
+      <div class="section-head">
+        <h2 data-zh="从六镜开始，按需扩展">Start with six shots.</h2>
+        <p data-zh="免费完成一段戏。需要不限镜头和离线工作时，一次买断。">Cut your first scene for free. Buy Pro once for unlimited shots and offline use.</p>
+      </div>
+      <div class="pricing-grid">
+        <article class="price-card">
+          <h3 data-zh="网页免费版">Free Web</h3>
+          <p class="price">$0</p>
+          <ul><li data-zh="每个工程最多 6 镜">Up to 6 shots per project</li><li data-zh="分镜、动态故事板和提示词编译">Storyboard, animatic and model prompts</li><li data-zh="导出工程、通告单与全片提示词">Project, print and prompt sheet exports</li></ul>
+          <a class="button" href="./app.html?mode=web" data-local-link><span data-zh="打开免费工作台">Launch Free Studio</span><span data-icon="arrow"></span></a>
+        </article>
+        <article class="price-card pro-card">
+          <h3 data-zh="终身 Pro">Lifetime Pro</h3>
+          <p class="price">$19 <small>/ ¥99</small></p>
+          <ul><li data-zh="每个工程不限镜头">Unlimited shots per project</li><li data-zh="离线发货包，解压双击即用">Downloadable offline studio</li><li data-zh="无标识放映与网页 Pro 激活">Clean playback and Web Pro activation</li></ul>
+          <div class="price-actions">
+            <a class="button primary" href="[[替换为ShotDeck-Creem链接]]" data-checkout><span data-zh="Creem · $19">Creem · $19</span><span data-icon="upRight"></span></a>
+            <a class="button" href="[[替换为ShotDeck-爱发电链接]]" data-checkout><span data-zh="爱发电 · ¥99">Afdian · ¥99</span><span data-icon="upRight"></span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="custom" class="site-wrap site-section custom-section">
+      <div class="custom-panel">
+        <div>
+          <p class="small-label" data-zh="团队定制">CUSTOM PRODUCTION</p>
+          <h2 data-zh="需要定制 AI 概念片、提案和上线网站？">Need a custom AI concept film, pitch deck and launch site?</h2>
+          <p data-zh="从创意分镜、试映到提案和上线页面，按项目范围协作。定制报价 $800–$5,000 / ¥5,000–¥30,000。">Commission the film, pitch and launch experience as one project. Projects range from $800–$5,000 / ¥5,000–¥30,000.</p>
+        </div>
+        <a href="[[替换为ShotDeck-B端高定咨询链接]]" class="button primary" data-checkout><span data-zh="咨询定制">Discuss your project</span><span data-icon="upRight"></span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-wrap site-footer">
+    <a href="./index.html" class="brand" data-local-link><span class="brand-icon" data-icon="logo"></span><span>ShotDeck <b>Studio</b></span></a>
+    <div><a href="./privacy.html" data-local-link data-zh="隐私政策">Privacy Policy</a><a href="./terms.html" data-local-link data-zh="条款与退款">Terms &amp; Refunds</a></div>
+  </footer>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>

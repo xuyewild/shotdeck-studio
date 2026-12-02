@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960" width="540" height="960">
+ <defs>
+ <linearGradient id="sky" x2="0.17" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#222d34"/><stop offset="1" stop-color="#0a0e13"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#273034"/><stop offset="1" stop-color="#080b0d"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="0.85" y2="1"><stop stop-color="#151c1e"/><stop offset=".24" stop-color="#566468"/><stop offset=".29" stop-color="#a3a398"/><stop offset=".36" stop-color="#36464b"/><stop offset=".52" stop-color="#10191d"/><stop offset=".8" stop-color="#485254"/><stop offset="1" stop-color="#080b0f"/></linearGradient>
+ <linearGradient id="coat" x2="1" y2="1"><stop stop-color="#5c7678"/><stop offset=".35" stop-color="#202b32"/><stop offset="1" stop-color="#090b0e"/></linearGradient>
+ <linearGradient id="skin" x2="1" y2=".24"><stop stop-color="#c58d66"/><stop offset=".43" stop-color="#7b4940"/><stop offset="1" stop-color="#172027"/></linearGradient>
+ <linearGradient id="light" x2=".2" y2="1"><stop stop-color="#ffedd1"/><stop offset=".26" stop-color="#eea86a"/><stop offset=".62" stop-color="#b85835"/><stop offset="1" stop-color="#492426"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#eea86a" stop-opacity=".43"/><stop offset=".33" stop-color="#eea86a" stop-opacity=".20"/><stop offset="1" stop-color="#eea86a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="edge"><stop offset=".52" stop-color="#10151c" stop-opacity="0"/><stop offset="1" stop-color="#010306" stop-opacity=".63"/></radialGradient>
+ <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="2.4"/></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+ </defs><path fill="url(#sky)" d="M0 0h540v960H0z"/><path d="M0 107 540 345v615H0Z" fill="#24353d"/><path d="M-50 789 127 601l34-113 45-64 191 36 50 124-95 183-252 193H0Z" fill="url(#skin)" stroke="#b58569" stroke-width="4"/>
+  <g transform="translate(242 494) rotate(-23)"><rect x="-122" y="-228" width="244" height="456" rx="32" fill="#0a1218" stroke="#8c9086" stroke-width="8"/><rect x="-103" y="-196" width="206" height="384" rx="12" fill="#253c37"/><path d="M-81-120H76v116H-81Z" fill="#416057"/><g fill="#f3d6a9" font-family="monospace" text-anchor="middle"><text x="-2" y="-66" font-size="28">03:17</text><text x="-2" y="-25" font-size="18" letter-spacing="2">TOMORROW</text></g><path d="M-42 146h84" stroke="#cbb581" stroke-width="6" opacity=".8"/><circle cy="62" r="21" fill="#b78b60"/></g><path fill="url(#edge)" d="M0 0h540v960H0z"/><path opacity=".105" filter="url(#grain)" style="mix-blend-mode:soft-light" d="M0 0h540v960H0z"/></svg>

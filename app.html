@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="assets/studio.css">
+  <script src="assets/shared.js" defer></script>
+  <script src="assets/license-hashes.js" defer></script>
+  <script src="assets/core.js" defer></script>
+  <script src="assets/presets.js" defer></script>
+  <script src="assets/app.js" defer></script>
+  <title>ShotDeck Studio — Director’s workspace</title>
+</head>
+<body class="studio">
+  <header class="studio-header">
+    <div class="header-group">
+      <a href="./index.html" class="brand" data-local-link><span class="brand-icon" data-icon="logo"></span><span>ShotDeck <b>Studio</b></span></a>
+      <span class="header-divider"></span>
+      <button id="edition" class="edition" type="button"></button>
+    </div>
+    <div class="header-group studio-header-actions">
+      <span class="save-state" id="save-state" aria-live="polite"></span>
+      <button class="language-button" type="button" data-language>简体中文</button>
+      <button type="button" id="open-prompt" class="button"><span data-icon="prompt"></span><span data-zh="提示词编译器">Prompt Compiler</span></button>
+      <button type="button" id="play" class="button primary"><span data-icon="play"></span><span data-zh="放映动态故事板">Play Animatic</span></button>
+    </div>
+  </header>
+  <main class="studio-wrap">
+    <section class="project-head" aria-labelledby="project-title">
+      <div class="project-heading">
+        <div class="project-kicker"><span class="record-dot"></span><span data-zh="导演工作台">DIRECTOR’S WORKSPACE</span></div>
+        <h1><label class="sr-only" for="project-title" data-zh="工程名称">Project name</label><input id="project-title" type="text" maxlength="100" autocomplete="off"></h1>
+        <div id="project-meta" class="project-meta"></div>
+      </div>
+      <div class="project-actions">
+        <label class="preset-control"><span data-icon="layers"></span><select id="preset" aria-label="Load preset"></select><span class="select-arrow" data-icon="chevron"></span></label>
+        <details class="project-menu" id="project-menu">
+          <summary class="button"><span data-icon="download"></span><span data-zh="工程文件">Project files</span><span data-icon="chevron"></span></summary>
+          <div class="menu-items">
+            <button id="project-export" type="button"><span data-icon="download"></span><span data-zh="导出工程 JSON">Export project JSON</span></button>
+            <button id="project-import" type="button"><span data-icon="upload"></span><span data-zh="导入工程 JSON">Import project JSON</span></button>
+            <button id="print" type="button"><span data-icon="print"></span><span data-zh="打印分镜 PDF">Print shot sheet PDF</span></button>
+          </div>
+        </details>
+        <input id="project-file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+    <div class="workspace">
+      <section class="board" aria-labelledby="board-title">
+        <div class="board-toolbar">
+          <h2 id="board-title" data-zh="分镜板">Storyboard</h2>
+          <div class="board-tools">
+            <label class="aspect-control"><select id="aspect" aria-label="Aspect ratio"></select><span data-icon="chevron"></span></label>
+            <div class="segmented" role="group" aria-label="Storyboard view">
+              <button id="grid-view" class="icon-button" type="button"><span data-icon="grid"></span></button>
+              <button id="list-view" class="icon-button" type="button"><span data-icon="list"></span></button>
+            </div>
+            <button id="add-shot" type="button" class="button add-button"><span data-icon="plus"></span><span data-zh="添加镜头">Add shot</span></button>
+          </div>
+        </div>
+        <div id="shot-board" class="shot-board"></div>
+        <section class="timeline" aria-labelledby="timeline-title">
+          <header><h3 id="timeline-title" data-zh="时间线">Sequence timeline</h3><span id="timeline-time" class="mono"></span></header>
+          <div id="timeline-track" class="timeline-track"></div>
+        </section>
+      </section>
+      <aside class="inspector" aria-label="Shot inspector">
+        <div class="inspector-title"><h2 data-zh="镜头检查器">Shot inspector</h2><span id="inspector-index" class="mono"></span></div>
+        <div id="inspector-body" class="inspector-body"></div>
+        <details class="direction">
+          <summary><span data-icon="layers"></span><span data-zh="全片视觉基调">Project look</span><span data-icon="chevron"></span></summary>
+          <label class="sr-only" for="project-style" data-zh="全片视觉基调">Project look</label>
+          <textarea id="project-style" rows="4" maxlength="2400"></textarea>
+        </details>
+      </aside>
+    </div>
+    <footer class="work-footer"><span>SHOTDECK STUDIO</span><span data-zh="24 FPS · 工程在此设备处理">24 FPS · PROCESSED ON THIS DEVICE</span><a href="./privacy.html" data-local-link data-zh="隐私">Privacy</a></footer>
+  </main>
+  <input id="frame-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" hidden>
+  <dialog id="prompt-dialog" class="prompt-dialog" aria-labelledby="prompt-heading">
+    <header class="dialog-header">
+      <div><p class="small-label" data-zh="镜头提示词单">SHOT PROMPT SHEET</p><h2 id="prompt-heading" data-zh="多模型提示词编译器">Prompt Compiler</h2></div>
+      <button type="button" class="button icon-button" data-close="prompt-dialog" aria-label="Close" data-icon="close"></button>
+    </header>
+    <div class="prompt-layout">
+      <div class="prompt-left">
+        <label class="field"><span data-zh="目标模型">Target model</span><select id="model-select"></select></label>
+        <p class="field-label" data-zh="镜头顺序">Shot sequence</p><div id="prompt-shots" class="prompt-shots"></div>
+      </div>
+      <div class="prompt-main">
+        <div class="prompt-output-label"><div id="prompt-identity"></div><button id="copy-prompt" class="button" type="button"><span data-icon="copy"></span><span data-zh="复制提示词">Copy prompt</span></button></div>
+        <pre id="prompt-output" tabindex="0"></pre>
+      </div>
+    </div>
+    <footer class="dialog-footer"><span data-zh="导出全片提示词">Export full prompt sheet</span><div><button type="button" class="button" data-format="txt">TXT</button><button type="button" class="button" data-format="csv">CSV</button><button type="button" class="button" data-format="json">JSON</button></div></footer>
+  </dialog>
+  <dialog id="player-dialog" class="player-dialog" aria-labelledby="player-heading">
+    <header class="dialog-header player-header">
+      <div class="player-heading"><span class="record-dot"></span><div><h2 id="player-heading" data-zh="动态故事板放映">Animatic screening</h2><p id="player-project"></p></div></div>
+      <div class="player-header-end"><span id="player-tc" class="mono" aria-live="off"></span><button type="button" class="button icon-button" data-close="player-dialog" aria-label="Close" data-icon="close"></button></div>
+    </header>
+    <div class="projection">
+      <div id="player-frame" class="player-frame"><div id="projection-media" class="projection-media"></div><div class="play-overlay">
+        <span id="player-shot" class="player-shot"></span><span id="player-watermark" class="player-watermark">ShotDeck Studio</span>
+      </div><div id="player-caption" class="player-caption"></div></div>
+    </div>
+    <div class="player-controls">
+      <div id="player-sound" class="player-sound"></div>
+      <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="Seek playback">
+      <div class="transport">
+        <div class="transport-buttons"><button id="prev-shot" type="button" class="button icon-button" data-icon="prev"></button><button id="play-toggle" type="button" class="button primary icon-button"></button><button id="next-shot" type="button" class="button icon-button" data-icon="next"></button><button id="forward" type="button" class="button mono">+5s</button></div>
+        <span id="player-progress" class="mono"></span>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="pro-dialog" class="pro-dialog" aria-labelledby="pro-heading">
+    <header class="dialog-header">
+      <div><p class="small-label" data-zh="一次购买 · 终身使用">LIFETIME ACCESS</p><h2 id="pro-heading" data-zh="解锁 ShotDeck Pro">Unlock ShotDeck Pro</h2></div>
+      <button type="button" class="button icon-button" data-close="pro-dialog" aria-label="Close" data-icon="close"></button>
+    </header>
+    <div class="pro-body">
+      <p id="pro-status"></p>
+      <div class="pro-perks"><span data-zh="不限镜头">Unlimited shots</span><span data-zh="离线工作台">Offline studio</span><span data-zh="无标识放映">Clean screenings</span></div>
+      <div class="checkout-buttons">
+        <a class="button primary" href="[[替换为ShotDeck-Creem美元链接]]" data-checkout><span>Creem · $19</span><span data-icon="upRight"></span></a>
+        <a class="button" href="[[替换为ShotDeck-爱发电链接]]" data-checkout><span data-zh="爱发电 · ¥99">Afdian · ¥99</span><span data-icon="upRight"></span></a>
+      </div>
+      <form id="license-form">
+        <label class="field"><span data-zh="已有授权码？">Already have an activation code?</span><input id="license-key" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="96" placeholder="SD-••••••••-••••••••-••••••••"></label>
+        <button class="button" type="submit" data-zh="激活 Pro">Activate Pro</button>
+      </form>
+      <p id="license-feedback" role="status"></p>
+      <button id="switch-edition" class="subtle-button" type="button"></button>
+    </div>
+  </dialog>
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title">
+    <header class="dialog-header"><h2 id="confirm-title"></h2><button type="button" class="button icon-button" data-close="confirm-dialog" aria-label="Close" data-icon="close"></button></header>
+    <p id="confirm-message"></p>
+    <footer class="dialog-footer"><button class="button" type="button" data-close="confirm-dialog" data-zh="取消">Cancel</button><button class="button primary" type="button" id="confirm-accept" data-zh="继续">Continue</button></footer>
+  </dialog>
+  <section id="print-sheet" class="print-sheet"></section>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
